@@ -1,0 +1,33 @@
+GET http://localhost:4004/odata/v4/vendor/Vendors
+
+###
+
+GET http://localhost:4004/odata/v4/vendor/welcomeCapm(message='Software')
+
+###
+
+POST http://localhost:4004/odata/v4/vendor/Vendors
+Content-Type: application/json
+
+{
+  "ID": "7f1c2a10-1b2d-4c3e-8a11-000000000004",
+  "vendorCode": 1004,
+  "name": "Umbrella Traders",
+  "country": "India",
+  "riskScore": 30.5,
+  "status": "Active"
+}
+
+###
+
+PATCH http://localhost:4004/odata/v4/vendor/Vendors(7f1c2a10-1b2d-4c3e-8a11-000000000004)
+Content-Type: application/json
+
+{
+  "status": "Approved",
+  "riskScore": 20
+}
+
+###
+
+DELETE http://localhost:4004/odata/v4/vendor/Vendors(7f1c2a10-1b2d-4c3e-8a11-000000000004)

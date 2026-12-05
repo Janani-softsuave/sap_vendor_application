@@ -1,0 +1,59 @@
+<mvc:View
+    controllerName="project1.controller.First"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:smartVariants="sap.ui.comp.smartvariants">
+    <Page id="firstPage" title="{i18n>title}">
+        <content>
+            <VBox fitContainer="true">
+                <smartVariants:SmartVariantManagement id="smartVariantManagement" persistencyKey="vendorVariants" />
+                <smartFilterBar:SmartFilterBar
+                    id="smartFilterBar"
+                    entitySet="Vendors"
+                    persistencyKey="vendorFilterBar"
+                    basicSearchFieldName="ID"
+                    enableBasicSearch="true"
+                    smartVariant="smartVariantManagement" />
+                <smartTable:SmartTable
+                    id="vendorSmartTable"
+                    class="sapUiResponsiveContentPadding"
+                    entitySet="Vendors"
+                    smartFilterId="smartFilterBar"
+                    smartVariant="smartVariantManagement"
+                    tableType="ResponsiveTable"
+                    useVariantManagement="true"
+                    useTablePersonalisation="true"
+                    header="{i18n>title}"
+                    showRowCount="true"
+                    enableExport="true"
+                    editTogglable="true"
+                    persistencyKey="vendorSmartTable"
+                    beforeExport=".onBeforeExport"
+                    initiallyVisibleFields="ID,name,country,status,vendorCode,riskScore">
+                    <Table growing="true" growingThreshold="10" growingScrollToLoad="true">
+                        <items>
+                            <ColumnListItem type="Navigation" press=".onPress">
+                                <cells>
+                                    <Text text="{ID}" />
+                                    <Text id="vendorNameText" class="vendorName" text="{name}" />
+                                    <Text id="vendorCountryText" text="{country}" />
+                                    <ObjectStatus
+                                        text="{status}"
+                                        state="{= ${status} === 'Active' ? 'Success' : 'Warning'}" />
+                                    <Text text="{vendorCode}" />
+                                    <ObjectStatus
+                                        text="{path: 'riskScore', formatter: '.formatter.riskText'}"
+                                        state="{path: 'riskScore', formatter: '.formatter.riskState'}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </smartTable:SmartTable>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

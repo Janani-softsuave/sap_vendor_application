@@ -1,0 +1,59 @@
+<mvc:View
+    controllerName="project1.controller.VendorDetail"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="vendorDetailPage" title="{i18n>detailTitle}" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <VBox class="sapUiSmallMargin" binding="{selectionModel>/selectedVendor}">
+                <HBox>
+                    <Label text="{i18n>vendorId}" class="sapUiSmallMarginEnd" />
+                    <Text id="vendorNumber" />
+                </HBox>
+                <HBox>
+                    <Label text="{i18n>vendorCode}" class="sapUiSmallMarginEnd" />
+                    <Text text="{selectionModel>vendorCode}" />
+                </HBox>
+                <HBox>
+                    <Label text="{i18n>vendorName}" class="sapUiSmallMarginEnd" />
+                    <Text text="{selectionModel>name}" />
+                </HBox>
+                <HBox>
+                    <Label text="{i18n>country}" class="sapUiSmallMarginEnd" />
+                    <Text text="{selectionModel>country}" />
+                </HBox>
+                <HBox>
+                    <Label text="{i18n>status}" class="sapUiSmallMarginEnd" />
+                    <ObjectStatus
+                        text="{selectionModel>status}"
+                        state="{= ${selectionModel>status} === 'Active' ? 'Success' : 'Warning'}" />
+                </HBox>
+                <HBox>
+                    <Label text="{i18n>riskScore}" class="sapUiSmallMarginEnd" />
+                    <ObjectStatus
+                        text="{path: 'selectionModel>riskScore', formatter: '.formatter.riskText'}"
+                        state="{path: 'selectionModel>riskScore', formatter: '.formatter.riskState'}" />
+                </HBox>
+            </VBox>
+            <Table class="sapUiSmallMargin" headerText="{i18n>contracts}" items="{selectionModel>/contracts}">
+                <columns>
+                    <Column>
+                        <Text text="{i18n>contractName}" />
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>contractValue}" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{selectionModel>contractName}" />
+                            <Text text="{selectionModel>contractValue}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

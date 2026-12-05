@@ -1,0 +1,34 @@
+{
+  "name": "vendor-portal",
+  "version": "1.0.0",
+  "description": "Vendor portal CAP application",
+  "dependencies": {
+    "@cap-js-community/odata-v2-adapter": "^1.14.0",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch"
+  },
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "mocked"
+      },
+      "[production]": {
+        "auth": {
+          "kind": "xsuaa"
+        },
+        "db": {
+          "kind": "hana"
+        }
+      }
+    }
+  }
+}
