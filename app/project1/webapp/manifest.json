@@ -16,7 +16,7 @@
     },
     "dataSources": {
       "mainService": {
-        "uri": "/odata/v2/vendor/",
+        "uri": "/odata/v2/employee/",
         "type": "OData",
         "settings": {
           "annotations": [],
@@ -117,10 +117,10 @@
           ]
         },
         {
-          "name": "routeVendorDetail",
-          "pattern": "vendors/{vendorId}/{?query}",
+          "name": "routeEmployeeDetail",
+          "pattern": "employees/{employeeId}/{?query}",
           "target": [
-            "targetVendorDetail"
+            "targetEmployeeDetail"
           ]
         }
       ],
@@ -129,9 +129,9 @@
           "id": "First",
           "name": "First"
         },
-        "targetVendorDetail": {
-          "id": "VendorDetail",
-          "name": "VendorDetail"
+        "targetEmployeeDetail": {
+          "id": "EmployeeDetail",
+          "name": "EmployeeDetail"
         }
       }
     },

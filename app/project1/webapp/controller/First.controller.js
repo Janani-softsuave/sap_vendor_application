@@ -23,17 +23,17 @@ sap.ui.define([
                 return;
             }
 
-            var oVendor = oContext.getObject();
-            var sVendorId = oVendor.ID;
-            var sVendorData = encodeURIComponent(JSON.stringify(oVendor));
+            var oEmployee = oContext.getObject();
+            var sEmployeeId = oEmployee.ID;
+            var sEmployeeData = encodeURIComponent(JSON.stringify(oEmployee));
 
             this.getOwnerComponent().getModel("selectionModel").setData({});
-            this.getOwnerComponent().getModel("selectionModel").setProperty("/selectedVendor", oVendor);
+            this.getOwnerComponent().getModel("selectionModel").setProperty("/selectedEmployee", oEmployee);
 
-            this.getOwnerComponent().getRouter().navTo("routeVendorDetail", {
-                vendorId: sVendorId,
+            this.getOwnerComponent().getRouter().navTo("routeEmployeeDetail", {
+                employeeId: sEmployeeId,
                 query: {
-                    vendorData: sVendorData
+                    employeeData: sEmployeeData
                 }
             });
         }

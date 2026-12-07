@@ -10,18 +10,18 @@
     <Page id="firstPage" title="{i18n>title}">
         <content>
             <VBox fitContainer="true">
-                <smartVariants:SmartVariantManagement id="smartVariantManagement" persistencyKey="vendorVariants" />
+                <smartVariants:SmartVariantManagement id="smartVariantManagement" persistencyKey="employeeVariants" />
                 <smartFilterBar:SmartFilterBar
                     id="smartFilterBar"
-                    entitySet="Vendors"
-                    persistencyKey="vendorFilterBar"
+                    entitySet="Employees"
+                    persistencyKey="employeeFilterBar"
                     basicSearchFieldName="ID"
                     enableBasicSearch="true"
                     smartVariant="smartVariantManagement" />
                 <smartTable:SmartTable
-                    id="vendorSmartTable"
+                    id="employeeSmartTable"
                     class="sapUiResponsiveContentPadding"
-                    entitySet="Vendors"
+                    entitySet="Employees"
                     smartFilterId="smartFilterBar"
                     smartVariant="smartVariantManagement"
                     tableType="ResponsiveTable"
@@ -31,23 +31,23 @@
                     showRowCount="true"
                     enableExport="true"
                     editTogglable="true"
-                    persistencyKey="vendorSmartTable"
+                    persistencyKey="employeeSmartTable"
                     beforeExport=".onBeforeExport"
-                    initiallyVisibleFields="ID,name,country,status,vendorCode,riskScore">
+                    initiallyVisibleFields="ID,name,country,status,employeeCode,performanceScore">
                     <Table growing="true" growingThreshold="10" growingScrollToLoad="true">
                         <items>
                             <ColumnListItem type="Navigation" press=".onPress">
                                 <cells>
                                     <Text text="{ID}" />
-                                    <Text id="vendorNameText" class="vendorName" text="{name}" />
-                                    <Text id="vendorCountryText" text="{country}" />
+                                    <Text id="employeeNameText" class="employeeName" text="{name}" />
+                                    <Text id="employeeCountryText" text="{country}" />
                                     <ObjectStatus
                                         text="{status}"
                                         state="{= ${status} === 'Active' ? 'Success' : 'Warning'}" />
-                                    <Text text="{vendorCode}" />
+                                    <Text text="{employeeCode}" />
                                     <ObjectStatus
-                                        text="{path: 'riskScore', formatter: '.formatter.riskText'}"
-                                        state="{path: 'riskScore', formatter: '.formatter.riskState'}" />
+                                        text="{path: 'performanceScore', formatter: '.formatter.performanceText'}"
+                                        state="{path: 'performanceScore', formatter: '.formatter.performanceState'}" />
                                 </cells>
                             </ColumnListItem>
                         </items>

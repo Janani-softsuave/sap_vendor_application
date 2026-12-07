@@ -1,6 +1,6 @@
 _schema-version: 3.3.0
-ID: vendor-portal
-description: Vendor portal CAP application
+ID: employee-management
+description: Employee management CAP application
 version: 1.0.0
 parameters:
   enable-parallel-deployments: true
@@ -12,7 +12,7 @@ build-parameters:
         - npm ci
         - npx cds build --production
 modules:
-  - name: vendor-portal-srv
+  - name: employee-management-srv
     type: nodejs
     path: gen/srv
     parameters:
@@ -26,43 +26,43 @@ modules:
         properties:
           srv-url: ${default-url}
     requires:
-      - name: vendor-portal-auth
-      - name: vendor-portal-connectivity
-      - name: vendor-portal-destination
-      - name: vendor-portal-db
+      - name: employee-management-auth
+      - name: employee-management-connectivity
+      - name: employee-management-destination
+      - name: employee-management-db
 
-  - name: vendor-portal-db-deployer
+  - name: employee-management-db-deployer
     type: hdb
     path: gen/db
     parameters:
       buildpack: nodejs_buildpack
     requires:
-      - name: vendor-portal-db
+      - name: employee-management-db
 
 resources:
-  - name: vendor-portal-auth
+  - name: employee-management-auth
     type: org.cloudfoundry.managed-service
     parameters:
       service: xsuaa
       service-plan: application
       path: ./xs-security.json
       config:
-        xsappname: vendor-portal-${org}-${space}
+        xsappname: employee-management-${org}-${space}
         tenant-mode: dedicated
 
-  - name: vendor-portal-connectivity
+  - name: employee-management-connectivity
     type: org.cloudfoundry.managed-service
     parameters:
       service: connectivity
       service-plan: lite
 
-  - name: vendor-portal-destination
+  - name: employee-management-destination
     type: org.cloudfoundry.managed-service
     parameters:
       service: destination
       service-plan: lite
 
-  - name: vendor-portal-db
+  - name: employee-management-db
     type: com.sap.xs.hdi-container
     parameters:
       service: hana

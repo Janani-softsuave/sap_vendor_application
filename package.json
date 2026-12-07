@@ -1,7 +1,7 @@
 {
-  "name": "vendor-portal",
+  "name": "employee-management",
   "version": "1.0.0",
-  "description": "Vendor portal CAP application",
+  "description": "Employee management CAP application",
   "dependencies": {
     "@cap-js-community/odata-v2-adapter": "^1.14.0",
     "@sap/cds": "^9",

@@ -1,22 +1,22 @@
 <mvc:View
-    controllerName="project1.controller.VendorDetail"
+    controllerName="project1.controller.EmployeeDetail"
     displayBlock="true"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m"
     xmlns:core="sap.ui.core">
-    <Page id="vendorDetailPage" title="{i18n>detailTitle}" showNavButton="true" navButtonPress=".onNavBack">
+    <Page id="employeeDetailPage" title="{i18n>detailTitle}" showNavButton="true" navButtonPress=".onNavBack">
         <content>
-            <VBox class="sapUiSmallMargin" binding="{selectionModel>/selectedVendor}">
+            <VBox class="sapUiSmallMargin" binding="{selectionModel>/selectedEmployee}">
                 <HBox>
-                    <Label text="{i18n>vendorId}" class="sapUiSmallMarginEnd" />
-                    <Text id="vendorNumber" />
+                    <Label text="{i18n>employeeId}" class="sapUiSmallMarginEnd" />
+                    <Text id="employeeNumber" />
                 </HBox>
                 <HBox>
-                    <Label text="{i18n>vendorCode}" class="sapUiSmallMarginEnd" />
-                    <Text text="{selectionModel>vendorCode}" />
+                    <Label text="{i18n>employeeCode}" class="sapUiSmallMarginEnd" />
+                    <Text text="{selectionModel>employeeCode}" />
                 </HBox>
                 <HBox>
-                    <Label text="{i18n>vendorName}" class="sapUiSmallMarginEnd" />
+                    <Label text="{i18n>employeeName}" class="sapUiSmallMarginEnd" />
                     <Text text="{selectionModel>name}" />
                 </HBox>
                 <HBox>
@@ -30,10 +30,10 @@
                         state="{= ${selectionModel>status} === 'Active' ? 'Success' : 'Warning'}" />
                 </HBox>
                 <HBox>
-                    <Label text="{i18n>riskScore}" class="sapUiSmallMarginEnd" />
+                    <Label text="{i18n>performanceScore}" class="sapUiSmallMarginEnd" />
                     <ObjectStatus
-                        text="{path: 'selectionModel>riskScore', formatter: '.formatter.riskText'}"
-                        state="{path: 'selectionModel>riskScore', formatter: '.formatter.riskState'}" />
+                        text="{path: 'selectionModel>performanceScore', formatter: '.formatter.performanceText'}"
+                        state="{path: 'selectionModel>performanceScore', formatter: '.formatter.performanceState'}" />
                 </HBox>
             </VBox>
             <Table class="sapUiSmallMargin" headerText="{i18n>contracts}" items="{selectionModel>/contracts}">
@@ -42,14 +42,14 @@
                         <Text text="{i18n>contractName}" />
                     </Column>
                     <Column>
-                        <Text text="{i18n>contractValue}" />
+                        <Text text="{i18n>salary}" />
                     </Column>
                 </columns>
                 <items>
                     <ColumnListItem>
                         <cells>
                             <Text text="{selectionModel>contractName}" />
-                            <Text text="{selectionModel>contractValue}" />
+                            <Text text="{selectionModel>salary}" />
                         </cells>
                     </ColumnListItem>
                 </items>

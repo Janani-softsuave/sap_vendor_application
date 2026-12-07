@@ -1,0 +1,33 @@
+GET http://localhost:4004/odata/v4/employee/Employees
+
+###
+
+GET http://localhost:4004/odata/v4/employee/welcomeCapm(message='Software')
+
+###
+
+POST http://localhost:4004/odata/v4/employee/Employees
+Content-Type: application/json
+
+{
+  "ID": "7f1c2a10-1b2d-4c3e-8a11-000000000004",
+  "employeeCode": 1004,
+  "name": "Arjun Rao",
+  "country": "India",
+  "performanceScore": 72.5,
+  "status": "Active"
+}
+
+###
+
+PATCH http://localhost:4004/odata/v4/employee/Employees(7f1c2a10-1b2d-4c3e-8a11-000000000004)
+Content-Type: application/json
+
+{
+  "status": "OnLeave",
+  "performanceScore": 80
+}
+
+###
+
+DELETE http://localhost:4004/odata/v4/employee/Employees(7f1c2a10-1b2d-4c3e-8a11-000000000004)

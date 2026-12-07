@@ -2,48 +2,48 @@ sap.ui.define([], function () {
     "use strict";
 
     return {
-        riskState: function (vRiskScore) {
-            if (vRiskScore === null || vRiskScore === undefined || vRiskScore === "") {
+        performanceState: function (vPerformanceScore) {
+            if (vPerformanceScore === null || vPerformanceScore === undefined || vPerformanceScore === "") {
                 return null;
             }
 
-            var fScore = parseFloat(vRiskScore);
+            var fScore = parseFloat(vPerformanceScore);
 
             if (isNaN(fScore)) {
                 return "None";
             }
 
             if (fScore > 70) {
-                return "Error";
+                return "Success";
             }
 
             if (fScore > 50) {
                 return "Warning";
             }
 
-            return "Success";
+            return "Error";
         },
 
-        riskText: function (vRiskScore) {
-            if (vRiskScore === null || vRiskScore === undefined || vRiskScore === "") {
+        performanceText: function (vPerformanceScore) {
+            if (vPerformanceScore === null || vPerformanceScore === undefined || vPerformanceScore === "") {
                 return null;
             }
 
-            var fScore = parseFloat(vRiskScore);
+            var fScore = parseFloat(vPerformanceScore);
 
             if (isNaN(fScore)) {
                 return "";
             }
 
             if (fScore > 70) {
-                return "Risk is high";
+                return "Performance is high";
             }
 
             if (fScore > 50) {
-                return "Risk is moderate";
+                return "Performance is moderate";
             }
 
-            return "Risk is low";
+            return "Performance is low";
         }
     };
 });

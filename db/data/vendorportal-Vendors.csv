@@ -1,4 +1,0 @@
-ID,vendorCode,name,country,riskScore,status
-7f1c2a10-1b2d-4c3e-8a11-000000000001,1001,Acme Logistics,India,45.50,Active
-7f1c2a10-1b2d-4c3e-8a11-000000000002,1002,Globex Supplies,Germany,62.00,Rejected
-7f1c2a10-1b2d-4c3e-8a11-000000000003,1003,Initech Components,France,78.25,Suspended

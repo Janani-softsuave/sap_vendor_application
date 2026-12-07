@@ -5,34 +5,34 @@ sap.ui.define([
 ], function (Controller, MessageBox, formatter) {
     "use strict";
 
-    return Controller.extend("project1.controller.VendorDetail", {
+    return Controller.extend("project1.controller.EmployeeDetail", {
         formatter: formatter,
 
         onInit: function () {
             var oRouter = this.getOwnerComponent().getRouter();
-            oRouter.getRoute("routeVendorDetail").attachPatternMatched(this._onRouteMatched, this);
+            oRouter.getRoute("routeEmployeeDetail").attachPatternMatched(this._onRouteMatched, this);
         },
 
         _onRouteMatched: function (oEvent) {
             var oArguments = oEvent.getParameter("arguments");
-            var sVendorId = oArguments.vendorId;
+            var sEmployeeId = oArguments.employeeId;
             var oQuery = oArguments["?query"];
             var oSelectionModel = this.getOwnerComponent().getModel("selectionModel");
 
-            this.getView().byId("vendorNumber").setText(sVendorId);
+            this.getView().byId("employeeNumber").setText(sEmployeeId);
 
-            if (oQuery && oQuery.vendorData) {
-                var oVendor = JSON.parse(decodeURIComponent(oQuery.vendorData));
-                oSelectionModel.setProperty("/selectedVendor", oVendor);
+            if (oQuery && oQuery.employeeData) {
+                var oEmployee = JSON.parse(decodeURIComponent(oQuery.employeeData));
+                oSelectionModel.setProperty("/selectedEmployee", oEmployee);
             }
 
-            this._readContracts(sVendorId);
+            this._readContracts(sEmployeeId);
         },
 
-        _readContracts: function (sVendorId) {
+        _readContracts: function (sEmployeeId) {
             var oBackendModel = this.getOwnerComponent().getModel();
             var oSelectionModel = this.getOwnerComponent().getModel("selectionModel");
-            var sServiceUrl = "/Vendors(guid'" + sVendorId + "')";
+            var sServiceUrl = "/Employees(guid'" + sEmployeeId + "')";
 
             oBackendModel.read(sServiceUrl, {
                 urlParameters: {
